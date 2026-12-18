@@ -5,7 +5,7 @@ This is the quickest way to get the project running. Clone the repo, open Claude
 ## 1. Clone and open
 
 ```bash
-git clone <REPO_URL> vyntics-data-probe
+git clone https://github.com/vipulsharma-vyntics/vyntics-data-probe.git
 cd vyntics-data-probe
 claude
 ```
