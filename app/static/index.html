@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maps Scraper Probe</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<style>
+/* shadcn/ui (zinc) design tokens + hand-written equivalents of its components */
+:root{--bg:0 0% 100%;--fg:240 10% 3.9%;--card:0 0% 100%;--muted:240 4.8% 95.9%;--muted-fg:240 3.8% 46.1%;--border:240 5.9% 90%;
+--primary:240 5.9% 10%;--primary-fg:0 0% 98%;--destructive:0 72% 51%;--success:142 71% 30%;--success-bg:142 76% 94%;--warn:32 95% 30%;--warn-bg:48 96% 89%;
+--info:221 83% 45%;--info-bg:214 95% 94%;--danger-bg:0 86% 96%;--ring:240 5% 64.9%;--radius:.5rem}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:240 10% 3.9%;--fg:0 0% 98%;--card:240 10% 6%;--muted:240 3.7% 15.9%;--muted-fg:240 5% 64.9%;--border:240 3.7% 17%;
+--primary:0 0% 98%;--primary-fg:240 5.9% 10%;--destructive:0 72% 60%;--success:142 70% 55%;--success-bg:142 40% 12%;--warn:38 92% 60%;--warn-bg:35 50% 13%;
+--info:213 94% 68%;--info-bg:217 45% 15%;--danger-bg:0 40% 14%;--ring:240 4.9% 83.9%;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:240 10% 3.9%;--fg:0 0% 98%;--card:240 10% 6%;--muted:240 3.7% 15.9%;--muted-fg:240 5% 64.9%;--border:240 3.7% 17%;
+--primary:0 0% 98%;--primary-fg:240 5.9% 10%;--destructive:0 72% 60%;--success:142 70% 55%;--success-bg:142 40% 12%;--warn:38 92% 60%;--warn-bg:35 50% 13%;
+--info:213 94% 68%;--info-bg:217 45% 15%;--danger-bg:0 40% 14%;--ring:240 4.9% 83.9%;color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+body{font-family:Inter,system-ui,sans-serif;background:hsl(var(--bg));color:hsl(var(--fg));-webkit-font-smoothing:antialiased}
+.text-muted{color:hsl(var(--muted-fg))}
+.card{background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:calc(var(--radius) + 2px);box-shadow:0 1px 2px rgb(0 0 0/.05)}
+.card-title{font-weight:600;letter-spacing:-.01em}
+.label{font-size:.8rem;font-weight:500;display:block;margin-bottom:.35rem}
+.input,.select{height:2.25rem;width:100%;border:1px solid hsl(var(--border));border-radius:var(--radius);background:transparent;padding:0 .75rem;font-size:.875rem;color:inherit;box-shadow:0 1px 2px rgb(0 0 0/.04)}
+.input:focus-visible,.select:focus-visible,.btn:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:1px}
+.select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .6rem center;padding-right:2rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;height:2.25rem;padding:0 1rem;border-radius:var(--radius);font-size:.875rem;font-weight:500;cursor:pointer;border:1px solid transparent;white-space:nowrap;transition:background .15s,opacity .15s}
+.btn svg{width:1rem;height:1rem}
+.btn-primary{background:hsl(var(--primary));color:hsl(var(--primary-fg))}.btn-primary:hover{opacity:.9}
+.btn-outline{background:hsl(var(--bg));border-color:hsl(var(--border))}.btn-outline:hover{background:hsl(var(--muted))}
+.btn-destructive{background:transparent;border-color:hsl(var(--destructive)/.5);color:hsl(var(--destructive))}.btn-destructive:hover{background:hsl(var(--destructive));color:#fff}
+.btn-sm{height:2rem;padding:0 .75rem;font-size:.8rem}
+.btn:disabled{opacity:.5;pointer-events:none}
+.badge{display:inline-flex;align-items:center;gap:.3rem;border-radius:9999px;padding:.1rem .6rem;font-size:.72rem;font-weight:600;border:1px solid transparent}
+.badge svg{width:.8rem;height:.8rem}
+.b-done{background:hsl(var(--success-bg));color:hsl(var(--success))}.b-failed{background:hsl(var(--danger-bg));color:hsl(var(--destructive))}
+.b-running{background:hsl(var(--info-bg));color:hsl(var(--info))}.b-queued{background:hsl(var(--muted));color:hsl(var(--muted-fg))}
+.alert{border:1px solid hsl(var(--border));border-radius:var(--radius);padding:.75rem 1rem;display:flex;gap:.6rem;align-items:flex-start;font-size:.875rem}
+.alert svg{width:1rem;height:1rem;margin-top:.2rem;flex:none}
+.alert-ok{background:hsl(var(--success-bg));color:hsl(var(--success))}.alert-bad{background:hsl(var(--danger-bg));color:hsl(var(--destructive))}.alert-warn{background:hsl(var(--warn-bg));color:hsl(var(--warn))}
+table.tbl{width:100%;font-size:.875rem;border-collapse:separate;border-spacing:0}
+.tbl th{position:sticky;top:0;background:hsl(var(--muted));text-align:left;font-weight:500;font-size:.78rem;color:hsl(var(--muted-fg));padding:.6rem .75rem;border-bottom:1px solid hsl(var(--border));white-space:nowrap;z-index:1}
+.tbl th.sortable{cursor:pointer;user-select:none}.tbl th.sortable:hover{color:hsl(var(--fg))}
+.tbl td{padding:.6rem .75rem;border-bottom:1px solid hsl(var(--border));vertical-align:top}
+.tbl tbody tr:hover{background:hsl(var(--muted)/.6)}
+a.link{color:hsl(var(--info));text-decoration:underline;text-underline-offset:2px}
+.check{display:inline-flex;align-items:center;gap:.4rem;font-size:.85rem;cursor:pointer}
+.check input{width:1rem;height:1rem;accent-color:hsl(var(--primary))}
+.progress{height:.3rem;border-radius:9999px;background:hsl(var(--muted));overflow:hidden;margin-top:.4rem}.progress>div{height:100%;background:hsl(var(--primary));border-radius:9999px}
+.stat{border:1px solid hsl(var(--border));border-radius:var(--radius);padding:.7rem .85rem}
+.stat .k{font-size:.72rem;color:hsl(var(--muted-fg));font-weight:500}.stat .v{font-size:1.25rem;font-weight:600;letter-spacing:-.02em;margin-top:.1rem}
+details>summary{list-style:none}details>summary::-webkit-details-marker{display:none}
+dialog{border:1px solid hsl(var(--border));border-radius:calc(var(--radius) + 4px);background:hsl(var(--card));color:hsl(var(--fg));padding:1.5rem;max-width:26rem;box-shadow:0 10px 40px rgb(0 0 0/.25)}
+dialog::backdrop{background:rgb(0 0 0/.5);backdrop-filter:blur(2px)}
+#toasts{position:fixed;right:1rem;bottom:1rem;display:flex;flex-direction:column;gap:.5rem;z-index:50}
+.toast{background:hsl(var(--card));border:1px solid hsl(var(--border));border-left:3px solid hsl(var(--destructive));border-radius:var(--radius);padding:.7rem 1rem;font-size:.85rem;box-shadow:0 4px 16px rgb(0 0 0/.15);max-width:24rem}
+.spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+</style></head>
+<body>
+<div class="alert alert-warn" style="border-radius:0;border-width:0 0 1px 0;justify-content:center">
+  <i data-lucide="triangle-alert"></i>
+  <span><b>Test tool only.</b> Google's terms restrict scraping Maps content; do not use this output for outreach or store it long term.</span>
+</div>
+<div class="max-w-[96rem] mx-auto p-4">
+  <header class="flex items-center justify-between mb-4">
+    <a href="#/" class="text-xl font-semibold tracking-tight flex items-center gap-2"><i data-lucide="map-pinned" class="w-5 h-5"></i>Maps Scraper Probe</a>
+    <div class="flex items-center gap-3"><span id="dockerStatus" class="text-xs"></span>
+      <button id="themeBtn" class="btn btn-outline btn-sm" style="width:2rem;padding:0" title="Toggle light/dark theme" aria-label="Toggle theme"></button></div>
+  </header>
+  <main id="view"></main>
+</div>
+<dialog id="dlg"><h3 class="card-title text-lg" id="dlgTitle"></h3><p class="text-muted text-sm mt-2" id="dlgText"></p>
+  <div class="flex justify-end gap-2 mt-5"><button class="btn btn-outline" id="dlgNo">Cancel</button><button class="btn btn-destructive" id="dlgYes">Delete</button></div></dialog>
+<div id="toasts"></div>
+<script src="/app.js"></script>
+</body></html>
