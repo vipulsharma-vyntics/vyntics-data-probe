@@ -1,16 +1,14 @@
 # Set up this project with Claude Code
 
-This is the quickest way to get the project running. Clone the repo, open Claude Code inside the folder, and paste the prompt below.
+This is the quickest way to get the project running. Open VS Code in any folder where you want the project to live, start Claude Code there, and paste the one prompt in section 3. It downloads the project and sets everything up. You need `git` and Claude Code installed first.
 
-## 1. Clone and open
+## 1. Before you start
 
-```bash
-git clone https://github.com/vipulsharma-vyntics/vyntics-data-probe.git
-cd vyntics-data-probe
-claude
-```
+- `git` and Claude Code must already be installed. Check with `git --version` and `claude --version`.
+- Windows users: do everything inside a WSL2 terminal, in the Linux filesystem such as `~`, not under `/mnt/c`.
+- Open VS Code in a folder where the project should be created (for example `~/projects`) and start Claude Code there.
 
-(Windows users: do all of this inside a WSL2 terminal, in the Linux filesystem such as `~/vyntics-data-probe`, not under `/mnt/c`.)
+(Manual alternative: `git clone https://github.com/vipulsharma-vyntics/vyntics-data-probe.git`, `cd vyntics-data-probe`, `claude`, then paste the prompt and skip its step 0.)
 
 ## 2. Global requirements (installed on your machine, not in the project)
 
@@ -35,8 +33,9 @@ Everything else (FastAPI, uvicorn, pytest, httpx) is project-local. It is instal
 ## 3. Prompt to paste into Claude Code
 
 ```text
-Set up and run this project on my machine. Work inside the current folder.
+Download, set up and run a project on my machine.
 
+0. Download it. If the current folder is not already this project (no run.sh and README.md for "Maps Scraper Probe"), run `git clone https://github.com/vipulsharma-vyntics/vyntics-data-probe.git` and `cd vyntics-data-probe`. If that folder already exists, use it and run `git pull` instead. Do all further work inside the project folder.
 1. Read README.md, run.sh, Makefile and requirements.txt so you know what the project needs.
 2. Check the global prerequisites and report each one as OK or MISSING:
    - python3 version (must be 3.11 or newer) and that `python3 -m venv` works
